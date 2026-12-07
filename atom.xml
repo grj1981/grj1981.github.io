@@ -11,7 +11,7 @@
   <rights>All rights reserved 2026, 淡水鱼</rights>
   <subtitle>钓鱼爱好者的编程世界</subtitle>
   <title>ByteFisher</title>
-  <updated>2026-12-06T22:43:59.616Z</updated>
+  <updated>2026-12-07T02:37:12.995Z</updated>
   <entry>
     <author>
       <name>淡水鱼</name>
@@ -25,7 +25,22 @@
     <published>2026-12-05T16:00:00.000Z</published>
     <summary>本系列第3篇，共12篇。在 Hexo 里文件名就是 URL，改名即断链。本文讲清楚 title_slug.py 如何清洗中文标点、emoji、Windows 非法字符与 markdown 残留，如何在 30 字上限内按断句边界软截断，以及如何兼容新旧两种草稿命名格式。</summary>
     <title>程序员钓鱼自动化（三）：标题即 URL —— title_slug.py 的字符清洗</title>
-    <updated>2026-12-06T22:43:59.616Z</updated>
+    <updated>2026-12-07T02:37:12.995Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>淡水鱼</name>
+    </author>
+    <category term="钓鱼日记" scheme="https://www.bytefisher.top/categories/%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0/"/>
+    <category term="钓鱼" scheme="https://www.bytefisher.top/tags/%E9%92%93%E9%B1%BC/"/>
+    <category term="钓鱼日记" scheme="https://www.bytefisher.top/tags/%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0/"/>
+    <category term="series:钓鱼日记" scheme="https://www.bytefisher.top/tags/series-%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0/"/>
+    <id>https://www.bytefisher.top/2026/11/29/2026-11-29-%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0-%E4%B8%89%E4%B8%80%E6%B0%B4%E5%BA%93%E6%99%92%E5%A4%AA%E9%98%B3%E5%B0%8F%E9%B2%AB%E9%B1%BC%E6%B2%BB%E5%A5%BD%E4%BA%86%E6%88%91%E7%9A%84%E9%B2%A2%E9%B3%99PTSD/</id>
+    <link href="https://www.bytefisher.top/2026/11/29/2026-11-29-%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0-%E4%B8%89%E4%B8%80%E6%B0%B4%E5%BA%93%E6%99%92%E5%A4%AA%E9%98%B3%E5%B0%8F%E9%B2%AB%E9%B1%BC%E6%B2%BB%E5%A5%BD%E4%BA%86%E6%88%91%E7%9A%84%E9%B2%A2%E9%B3%99PTSD/"/>
+    <published>2026-11-29T13:00:00.000Z</published>
+    <summary>前一天在花碑水库被鲢鳙搞自闭，今天转战三一水库休闲放松。大太阳下喝喝茶抽抽小鲫鱼，鱼获不多但治愈感拉满，收竿时还把鱼送给了没开张的大哥。</summary>
+    <title>三一水库晒太阳，小鲫鱼治好了我的鲢鳙PTSD</title>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -40,7 +55,7 @@
     <published>2026-11-28T16:00:00.000Z</published>
     <summary>本系列第2篇，共12篇。讲清楚出钓速记工具 quick-log.py 的 13 个字段设计、交互式输入的默认值与校验、手写 YAML 序列化、Windows 控制台编码兜底，并给出一个可直接运行的精简实现。核心观点：先结构化，再生成。</summary>
     <title>程序员钓鱼自动化（二）：30 秒速记 —— quick-log.py 的设计</title>
-    <updated>2026-12-06T22:43:59.616Z</updated>
+    <updated>2026-12-07T02:37:12.995Z</updated>
   </entry>
   <entry>
     <author>
@@ -55,7 +70,7 @@
     <published>2026-11-28T13:00:00.000Z</published>
     <summary>上周在花碑水库浅水区被鲢鳙霸窝，这周带着针对性方案重返老钓位。开局帮钓友抄鱼断了抄网竿，半小时后中一尾两斤鲤鱼以为要暴护，结果后面全是小鲢鳙，鲤鱼闹窝的Bug彻底无解。</summary>
     <title>花碑水库复仇记：抄网断了，鲢鳙Bug依旧无解</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -70,7 +85,7 @@
     <published>2026-11-22T13:00:00.000Z</published>
     <summary>昨天花碑水库被鲢鳙折磨一整天，今天转战三一水库钓红尾，却遭遇大冬天闹小鱼的离奇剧情。从钓浮到钓钝，从4号袖到粘米，一场与杂鱼的拉锯战，最终9条鲫鱼6条红尾收场。</summary>
     <title>从鲢鳙地狱逃到红尾天堂？结果小鱼教我做人</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -85,7 +100,7 @@
     <published>2026-11-21T16:00:00.000Z</published>
     <summary>本系列第1篇，共12篇。从&quot;出钓一次要花三四小时做内容&quot;的真实痛点出发，拆解我博客上真实运行的钓鱼内容流水线：速记、日记母版、视频方案、发布回填、数据复盘五个阶段，四个 Python 脚本与三份数据资产如何衔接，并给出整个系列 12 篇的路线图。</summary>
     <title>程序员钓鱼自动化（一）：为什么把钓鱼内容做成流水线</title>
-    <updated>2026-12-06T22:43:59.616Z</updated>
+    <updated>2026-12-07T02:37:12.995Z</updated>
   </entry>
   <entry>
     <author>
@@ -100,7 +115,7 @@
     <published>2026-11-21T13:00:00.000Z</published>
     <summary>11月21日花碑水库大晴天，我特意躲进浅水草边想避鲢鳙钓鲫鲤，结果粘米、搓饵、散炮全被鲢鳙攻陷，一天没一条有效鱼，却钓到手臂发酸、过足了瘾。</summary>
     <title>花碑水库鲢鳙围城：我换了三种钓法，它们换了三种吃法</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -120,7 +135,7 @@
     <published>2026-11-18T12:00:00.000Z</published>
     <summary>Vercel Hobby 的 4 小时 Active CPU 额度被 AI 问答、Waline 评论和访问统计共同消耗，额度告警邮件越来越频繁。本文记录从批量上报、懒加载评论到 TiDB 共享预算守卫的完整过程：一条原子 UPDATE 如何同时管住两个 Vercel 项目，以及上线时踩到的 Waline ESM 坑。</summary>
     <title>Hexo 博客 Vercel 额度守卫：AI 问答与 Waline 的共享预算实战</title>
-    <updated>2026-12-06T22:43:59.621Z</updated>
+    <updated>2026-12-07T02:37:13.000Z</updated>
   </entry>
   <entry>
     <author>
@@ -135,7 +150,7 @@
     <published>2026-11-15T13:00:00.000Z</published>
     <summary>周五刚放鱼，今天价格回落到20块，我又杀回三一水库钓小红尾。细线小钩拉饵抽频率，老板笑我等着切线，结果下午真来了一条一斤的鲤鱼，软竿细线遛了几分钟才投降。</summary>
     <title>老板说我钩小要切线，结果真来鲤鱼了</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -150,7 +165,7 @@
     <published>2026-11-14T16:00:00.000Z</published>
     <summary>前 12 篇收官后的第一篇实战补遗。ByteBot 此前没有实时感知能力，用户问&quot;现在几点&quot;&quot;今天天气&quot;只能靠模型猜甚至编造，且 IP 定位常常不准。本篇用上下文注入（system prompt 实时信息段）+ 对话引导 + 浏览器定位三层方案：Intl 时区时间、IP 定位 + Open-Meteo 免费天气、预置城市表识别用户报出的城市并按 IP 记住 30 分钟、navigator.geolocation 浏览器坐标定位、懒加载关键词与短跟进触发、TTL 缓存、超时降级，并给出注入 vs 函数调用选型对比与完整测试验证。</summary>
     <title>ByteFisher AI 工程化深度实战（十三）：ByteBot 实时上下文注入实战——时间与天气</title>
-    <updated>2026-12-06T22:43:59.615Z</updated>
+    <updated>2026-12-07T02:37:12.993Z</updated>
   </entry>
   <entry>
     <author>
@@ -165,7 +180,7 @@
     <published>2026-11-14T13:00:00.000Z</published>
     <summary>2026年11月14日花碑水库野钓日记：黄金钓位被占，改搓饵避鲢鳙，第二竿意外中鲤鱼，随后鲢鳙连竿闹窝，下午收获一斤多红尾鲴，单尾破个人纪录。</summary>
     <title>第二竿就中鲤鱼，然后鲢鳙把我整不会了</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -180,7 +195,7 @@
     <published>2026-11-08T13:00:00.000Z</published>
     <summary>阴天14度，雨后三一水库人不多。我放弃鲤鱼专攻小红尾，15尺枯法师抽频率找到鱼层连竿二十余尾，中途遭遇大鱼把2号袖钩拉直跑鱼，收竿前换12尺短竿又补了十来尾，全部放流。</summary>
     <title>0.2子线没切，钩子先投了降</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -195,7 +210,7 @@
     <published>2026-11-07T16:00:00.000Z</published>
     <summary>本系列收官篇。汇总第1~11篇改造，给出 ByteBot v2 完整架构（混合检索 + 上下文压缩 + 结构化输出 + 多级降级 + 全链路可观测 + 评测闭环），附改造前后质量、成本、延迟对比数据与未来演进方向。</summary>
     <title>ByteFisher AI 工程化深度实战（十二）：综合实战——ByteBot v2 重构</title>
-    <updated>2026-12-06T22:43:59.614Z</updated>
+    <updated>2026-12-07T02:37:12.993Z</updated>
   </entry>
   <entry>
     <author>
@@ -210,7 +225,7 @@
     <published>2026-11-07T13:00:00.000Z</published>
     <summary>周六花碑水库复仇战，上午被隔壁大哥的七条鲤鱼压得喘不过气，我却在鲢鳙堆里泡了三小时。午饭后换粗子线、放慢节奏，下午鲤鱼准时进窝，连竿五尾，算是把上周收竿切线那口气顺回来了。</summary>
     <title>复仇战打成翻身仗：花碑水库的鲤鱼下午才上班</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -225,7 +240,7 @@
     <published>2026-11-01T13:00:00.000Z</published>
     <summary>花碑水库，水位回升带来希望，却先遭小鲢鳙连番闹窝。换钩改饵调整战术，午后终于等来真实鱼口，收获3斤鲤鱼一尾，收竿时却被大鱼切线。</summary>
     <title>花碑水库的鲤鱼复仇战：从鲢鳙闹窝到子线被切</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -240,7 +255,7 @@
     <published>2026-10-31T16:00:00.000Z</published>
     <summary>本系列第11篇。为 ByteBot 接入 Langfuse 全链路追踪，讲解 trace/span 埋点、Prompt 版本管理、效果回归测试与异常告警，把第2~10篇的优化全部变成可度量指标，并给出博客真实请求的追踪示例。</summary>
     <title>ByteFisher AI 工程化深度实战（十一）：LLM 应用可观测性与评测</title>
-    <updated>2026-12-06T22:43:59.614Z</updated>
+    <updated>2026-12-07T02:37:12.993Z</updated>
   </entry>
   <entry>
     <author>
@@ -255,7 +270,7 @@
     <published>2026-10-24T16:00:00.000Z</published>
     <summary>本系列第10篇。把钓鱼日记流水线升级为多 Agent 编排的生产级系统，深入工作流拆分、失败恢复、并行调度、成本与延迟平衡，用真实流水线数据对比单 Agent 与多 Agent。</summary>
     <title>ByteFisher AI 工程化深度实战（十）：多 Agent 编排工程化</title>
-    <updated>2026-12-06T22:43:59.614Z</updated>
+    <updated>2026-12-07T02:37:12.993Z</updated>
   </entry>
   <entry>
     <author>
@@ -270,7 +285,7 @@
     <published>2026-10-24T13:00:00.000Z</published>
     <summary>阴天18度的三一水库，开局半小时就擒下半斤大板鲫，本以为要爆护，结果长竿抛了一上午再无一口，换短竿钓粘米苦守三小时，最终只添几条小奶鲫，收获惨淡却心态平和。</summary>
     <title>半斤大鲫开局，然后就没有然后了</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -285,7 +300,7 @@
     <published>2026-10-18T13:00:00.000Z</published>
     <summary>10月18日三一水库，阴天18度，继续验证短竿细线小钩思路。开局小钩拉饵钓底有口打不到，改钓离底10公分连中红尾30+；下午换0.2子线2号细地袖粘米守底，鲫鱼口明显变多，连出双尾，收两斤鲫鱼，最大3两。</summary>
     <title>三一水库验证局：从0.4到0.2，把鲫鱼的口磨出来</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.992Z</updated>
   </entry>
   <entry>
     <author>
@@ -300,21 +315,6 @@
     <published>2026-10-17T16:00:00.000Z</published>
     <summary>本系列第9篇。精读 MCP 协议（JSON-RPC、tools/resources/prompts 三类原语、stdio 与 HTTP 传输），自研一个连接博客数据的 MCP Server（TiDB 鱼获统计、文章检索、Hexo 草稿生成），并接入 Claude/Cursor 演示。</summary>
     <title>ByteFisher AI 工程化深度实战（九）：自研 MCP Server 实战</title>
-    <updated>2026-12-06T22:43:59.614Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>淡水鱼</name>
-    </author>
-    <category term="钓鱼日记" scheme="https://www.bytefisher.top/categories/%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0/"/>
-    <category term="钓鱼" scheme="https://www.bytefisher.top/tags/%E9%92%93%E9%B1%BC/"/>
-    <category term="钓鱼日记" scheme="https://www.bytefisher.top/tags/%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0/"/>
-    <category term="series:钓鱼日记" scheme="https://www.bytefisher.top/tags/series-%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0/"/>
-    <id>https://www.bytefisher.top/2026/10/17/2026-10-17-%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0-%E4%B8%89%E4%B8%80%E6%B0%B4%E5%BA%93%E4%BB%8E%E7%A9%BA%E5%86%9B%E9%A2%84%E8%AD%A6%E5%88%B0%E5%8F%8C%E5%B0%BE%E6%94%B6%E5%9C%BA%E6%88%91%E9%9D%A0%E4%B8%A4%E5%A5%97%E6%96%B9%E6%A1%88%E7%BF%BB%E4%BA%86%E7%9B%98/</id>
-    <link href="https://www.bytefisher.top/2026/10/17/2026-10-17-%E9%92%93%E9%B1%BC%E6%97%A5%E8%AE%B0-%E4%B8%89%E4%B8%80%E6%B0%B4%E5%BA%93%E4%BB%8E%E7%A9%BA%E5%86%9B%E9%A2%84%E8%AD%A6%E5%88%B0%E5%8F%8C%E5%B0%BE%E6%94%B6%E5%9C%BA%E6%88%91%E9%9D%A0%E4%B8%A4%E5%A5%97%E6%96%B9%E6%A1%88%E7%BF%BB%E4%BA%86%E7%9B%98/"/>
-    <published>2026-10-17T13:00:00.000Z</published>
-    <summary>老板放话“这两天不好钓”，我靠短竿细线两套方案轮换，从两小时没口到红尾鲫鱼双收，鱼获两斤全部放流。</summary>
-    <title>从空军预警到双尾收场，我靠两套方案翻了盘</title>
-    <updated>2026-12-06T22:43:59.613Z</updated>
+    <updated>2026-12-07T02:37:12.993Z</updated>
   </entry>
 </feed>
