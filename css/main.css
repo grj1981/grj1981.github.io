@@ -1313,7 +1313,7 @@ pre .javascript .function {
 }
 .links-of-author a::before,
 .links-of-author span.exturl::before {
-  background: #13d691;
+  background: #6095ff;
   border-radius: 50%;
   content: ' ';
   display: inline-block;
