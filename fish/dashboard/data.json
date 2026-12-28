@@ -1,5 +1,5 @@
 {
-  "totalFishPhotos": 1010,
+  "totalFishPhotos": 1018,
   "totalScenery": 91,
   "totalSnapshots": 45,
   "totalYears": 5,
@@ -66,10 +66,10 @@
     },
     {
       "year": 2026,
-      "count": 672,
+      "count": 680,
       "species": [
-        "其它",
         "红尾鲴",
+        "其它",
         "鲫鱼",
         "鲢鳙",
         "鲤鱼",
@@ -100,11 +100,11 @@
     "img2023": 120,
     "img2024": 58,
     "img2025": 65,
-    "img2026": 672,
+    "img2026": 680,
     "img3": 45
   },
   "speciesStats": {
-    "红尾鲴": 164,
+    "红尾鲴": 172,
     "鲫鱼": 261,
     "其他": 196,
     "黑鱼": 2,
