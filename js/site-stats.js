@@ -1,17 +1,21 @@
-// Fast footer statistics with a static snapshot and batched visit reporting.
+// Site totals and article views with batched visit reporting.
 'use strict';
 
 (function() {
   var API_URL = '/api/site-stats';
   var EVENT_URL = '/api/site-stats-event';
   var SNAPSHOT_URL = '/api/site-stats-local.json';
-  var PREVIEW_API_URL = 'https://api.bytefisher.top/api/site-stats';
+  // The same-origin Worker route only matches requests without a query string.
+  const PATH_API_URL = 'https://api.bytefisher.top/api/site-stats';
   var VISITOR_KEY = 'bytefisher_site_visitor';
   var LAST_STATS_KEY = 'bytefisher_site_stats';
+  var PATH_STATS_KEY = 'bytefisher_path_stats';
   var PREVIEW_KEY = 'bytefisher_stats_preview';
   var TIMEOUT_MS = 4000;
-  var EVENT_TIMEOUT_MS = 10000;
+  const ARTICLE_TIMEOUT_MS = 10000;
   var CACHE_TTL_MS = 10 * 60 * 1000;
+  var PATH_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+  var PATH_CACHE_MAX_ENTRIES = 500;
   var REFRESH_INTERVAL_MS = 30 * 60 * 1000;
   var BATCH_SIZE = 5;
   var MAX_BATCH_VIEWS = 20;
@@ -23,6 +27,7 @@
   var pendingBatch = [];
   var flushTimer = null;
   var flushing = false;
+  let currentArticleView = null;
   var fallbackVisitorId = null;
 
   function getCounter(id) {
@@ -124,6 +129,69 @@
     return !!(payload && payload.ts && (Date.now() - payload.ts < CACHE_TTL_MS));
   }
 
+  function readPathStatsCache() {
+    try {
+      var payload = JSON.parse(localStorage.getItem(PATH_STATS_KEY) || '');
+      if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return {};
+      return payload;
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function savePathStatsCache(cache) {
+    try {
+      var now = Date.now();
+      var entries = Object.keys(cache).filter(function(key) {
+        var entry = cache[key];
+        if (!entry || typeof entry !== 'object') return false;
+        var ts = Number(entry.ts);
+        if (!Number.isFinite(ts) || now - ts > PATH_CACHE_TTL_MS) {
+          delete cache[key];
+          return false;
+        }
+        return true;
+      });
+      if (entries.length > PATH_CACHE_MAX_ENTRIES) {
+        entries.sort(function(a, b) {
+          return Number(cache[b].ts) - Number(cache[a].ts);
+        });
+        for (var i = PATH_CACHE_MAX_ENTRIES; i < entries.length; i++) {
+          delete cache[entries[i]];
+        }
+      }
+      localStorage.setItem(PATH_STATS_KEY, JSON.stringify(cache));
+    } catch (error) {}
+  }
+
+  function readCachedPathCount(path) {
+    var cache = readPathStatsCache();
+    var entry = cache[path];
+    if (!entry || typeof entry !== 'object') return null;
+    var count = Number(entry.count);
+    var ts = Number(entry.ts);
+    if (!Number.isSafeInteger(count) || count < 0) return null;
+    if (!Number.isFinite(ts) || Date.now() - ts > PATH_CACHE_TTL_MS) return null;
+    return count;
+  }
+
+  function cachePathCounts(paths, ts) {
+    if (!paths || typeof paths !== 'object' || Array.isArray(paths)) return;
+    var cache = readPathStatsCache();
+    var changed = false;
+    Object.keys(paths).forEach(function(key) {
+      var count = Number(paths[key]);
+      if (!Number.isSafeInteger(count) || count < 0) return;
+      var path = normalizePath(key);
+      var existing = cache[path];
+      if (existing && Number(existing.ts) > ts) return;
+      if (existing && existing.count === count && Number(existing.ts) === ts) return;
+      cache[path] = { count: count, ts: ts };
+      changed = true;
+    });
+    if (changed) savePathStatsCache(cache);
+  }
+
   function normalizeStats(data) {
     if (!data || data.uv == null || data.pv == null) return null;
     var uv = Number(data.uv);
@@ -175,6 +243,7 @@
       .then(function(payload) {
         if (payload && !payload.errno && payload.data) {
           setAuthoritativeStats(payload.data, true);
+          applySnapshotPaths(payload.data.paths, payload.generatedAt);
         }
       })
       .catch(function() {});
@@ -213,13 +282,12 @@
       });
   }
 
-  function loadPreviewStats() {
-    var path = normalizePath(location.pathname);
-    var url = PREVIEW_API_URL + '?path=' + encodeURIComponent(path);
-    var controller = window.AbortController ? new AbortController() : null;
-    var timer = controller ? setTimeout(function() {
+  function fetchPathStats(path) {
+    const url = PATH_API_URL + '?path=' + encodeURIComponent(path);
+    const controller = window.AbortController ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => {
       controller.abort();
-    }, TIMEOUT_MS) : null;
+    }, ARTICLE_TIMEOUT_MS) : null;
     if (timer && timer.unref) timer.unref();
 
     return fetch(url, {
@@ -233,18 +301,85 @@
       })
       .then(function(payload) {
         if (!payload || payload.errno || !payload.data) {
-          throw new Error('Invalid preview response');
+          throw new Error('Invalid path stats response');
         }
-        setAuthoritativeStats(payload.data, false);
-        if (payload.data.paths) dispatchPathCounts(payload.data.paths);
-      })
-      .catch(function(error) {
-        console.warn('Local preview stats unavailable:', error);
-        fetchSnapshot();
+        return payload.data;
       })
       .finally(function() {
         if (timer) clearTimeout(timer);
       });
+  }
+
+  function loadPreviewStats() {
+    const path = normalizePath(location.pathname);
+    return fetchPathStats(path)
+      .then(data => {
+        if (path !== normalizePath(location.pathname)) return;
+        setAuthoritativeStats(data, false);
+        renderArticleCount(path, data.paths);
+        dispatchPathCounts(data.paths);
+      })
+      .catch(error => {
+        console.warn('Local preview stats unavailable:', error);
+        fetchSnapshot();
+      });
+  }
+
+  function renderArticleCount(path, paths) {
+    const count = paths && paths[path];
+    if (!Number.isSafeInteger(count) || count < 0) return false;
+    setText('site_stats_value_post', formatNumber(count));
+    return true;
+  }
+
+  function isArticleCountTarget() {
+    return isArticlePage() && !!getCounter('site_stats_value_post');
+  }
+
+  function renderCachedArticleCount() {
+    if (!isArticleCountTarget()) return false;
+    var path = normalizePath(location.pathname);
+    var count = readCachedPathCount(path);
+    if (count == null) return false;
+    var paths = {};
+    paths[path] = count;
+    return renderArticleCount(path, paths);
+  }
+
+  function applySnapshotPaths(paths, generatedAt) {
+    if (!paths || typeof paths !== 'object' || Array.isArray(paths)) return;
+    var ts = Date.parse(generatedAt || '');
+    if (!Number.isFinite(ts)) ts = Date.now();
+    cachePathCounts(paths, ts);
+    if (!isArticleCountTarget()) return;
+    if (currentArticleView && currentArticleView.confirmed) return;
+    var path = normalizePath(location.pathname);
+    if (currentArticleView && currentArticleView.path !== path) return;
+    if (!Object.prototype.hasOwnProperty.call(paths, path)) return;
+    var count = Number(paths[path]);
+    if (!Number.isSafeInteger(count) || count < 0) return;
+    renderArticleCount(path, paths);
+  }
+
+  function updateArticleCount(batch, paths) {
+    if (paths) cachePathCounts(paths, Date.now());
+    const view = currentArticleView;
+    if (!view || !batch.includes(view) || !getCounter('site_stats_value_post')) return;
+    if (renderArticleCount(view.path, paths)) {
+      view.confirmed = true;
+      return;
+    }
+
+    // Requeued visits keep the same view ID and share a single read-only fallback.
+    if (view.fallbackRequested) return;
+    view.fallbackRequested = true;
+    fetchPathStats(view.path)
+      .then(data => {
+        cachePathCounts(data.paths, Date.now());
+        if (currentArticleView !== view || view.confirmed) return;
+        renderArticleCount(view.path, data.paths);
+      })
+      .catch(error => console.warn('Article count unavailable:', error));
   }
 
   function normalizePath(value) {
@@ -339,11 +474,12 @@
     }
 
     flushing = true;
-    var flushAgain = false;
+    const articleAtStart = currentArticleView;
+    let flushAgain = false;
     var controller = window.AbortController ? new AbortController() : null;
     var timer = controller ? setTimeout(function() {
       controller.abort();
-    }, EVENT_TIMEOUT_MS) : null;
+    }, ARTICLE_TIMEOUT_MS) : null;
     if (timer && timer.unref) timer.unref();
 
     fetch(EVENT_URL, {
@@ -367,6 +503,7 @@
         if (payload.data.pv != null && payload.data.uv != null) {
           setAuthoritativeStats(payload.data, true);
         }
+        updateArticleCount(batch, payload.data.paths);
         if (payload.data.paths) {
           dispatchPathCounts(payload.data.paths);
         }
@@ -374,12 +511,14 @@
       })
       .catch(function(error) {
         requeueBatch(batch, batchUv);
+        updateArticleCount(batch);
         console.warn('Site stats event unavailable:', error);
       })
       .finally(function() {
         if (timer) clearTimeout(timer);
         flushing = false;
-        if (flushAgain) {
+        // A PJAX article queued during this request should not wait for the timer.
+        if (flushAgain || (currentArticleView && currentArticleView !== articleAtStart)) {
           flushBatch(false);
         } else {
           scheduleFlush();
@@ -393,11 +532,13 @@
     var visitor = getVisitorIdentity();
     if (visitor.isNew) pendingUvIncrement = 1;
 
-    pendingBatch.push(createVisitEvent());
+    const view = createVisitEvent();
+    currentArticleView = isArticlePage() ? view : null;
+    pendingBatch.push(view);
     pendingPv += 1;
     renderCurrentStats();
 
-    if (pendingBatch.length >= BATCH_SIZE) {
+    if (currentArticleView || pendingBatch.length >= BATCH_SIZE) {
       flushBatch(false);
     } else {
       scheduleFlush();
@@ -407,6 +548,7 @@
   function loadPageStats() {
     showContainer('site_stats_container_uv');
     showContainer('site_stats_container_pv');
+    renderCachedArticleCount();
 
     if (isPreviewEnabled()) {
       loadPreviewStats();
@@ -414,18 +556,18 @@
     }
 
     var cached = readLastStats();
-    if (isCacheFresh(cached)) {
+    var statsFresh = isCacheFresh(cached);
+    if (statsFresh) {
       setAuthoritativeStats(cached, false);
-    } else {
+    }
+
+    var articlePathCached = isArticleCountTarget() &&
+      readCachedPathCount(normalizePath(location.pathname)) != null;
+    if (!statsFresh || (isArticleCountTarget() && !articlePathCached)) {
       fetchSnapshot();
     }
 
     queueVisitEvent();
-
-    // 文章页首屏立即上报一次，尽快拿到该文章的实时阅读数
-    if (pendingBatch.length && isArticlePage()) {
-      flushBatch(false);
-    }
   }
 
   function bindPjax() {

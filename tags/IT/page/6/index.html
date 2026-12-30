@@ -553,7 +553,7 @@
           <span id="site_stats_value_pv">-</span>
       </span>
     </span>
-  <script src="/js/site-stats.js?v=20261127-site-stats-ack"></script>
+  <script src="/js/site-stats.js?v=20261230-post-views"></script>
 </div>
 
 
@@ -728,42 +728,6 @@ window.addEventListener('pjax:success', () => {
   var el = document.querySelector('#waline-comments');
   if (!el) return;
 
-  function normalizePath(value) {
-    var path = String(value || '');
-    try {
-      path = decodeURIComponent(path);
-    } catch (e) {}
-    if (!path) return '/';
-    path = path.replace(/\/index\.html$/, '/');
-    if (path.charAt(path.length - 1) !== '/') path += '/';
-    return path;
-  }
-
-  function renderPathCount(paths) {
-    if (!paths) return;
-    var countEls = document.querySelectorAll('.waline-visitor-count');
-    if (!countEls.length) return;
-    countEls.forEach(function(countEl) {
-      var raw = countEl.getAttribute('data-path');
-      var path = normalizePath(raw || location.pathname);
-      if (paths[path] != null) {
-        countEl.innerText = paths[path];
-      }
-    });
-  }
-
-  // 阅读量由 site-stats 批量上报后回传，不再请求 Waline
-  if (!window.__bytefisherPathViewBound) {
-    window.__bytefisherPathViewBound = true;
-    window.addEventListener('bytefisher:pathview', function(event) {
-      if (event && event.detail) renderPathCount(event.detail.paths);
-    });
-  }
-  if (window.__bytefisherPathCounts) {
-    renderPathCount(window.__bytefisherPathCounts);
-  }
-
-  // 评论区滚动到可见范围内才加载，减少无谓的评论请求
   NexT.utils.loadComments(el, function() {
     NexT.utils.getScript('//unpkg.com/@waline/client@2.15.8/dist/waline.js', function() {
       Waline.init({
@@ -844,7 +808,7 @@ window.addEventListener('pjax:success', () => {
 
 <script data-pjax>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js?v=20261127-site-stats-ack', {
+  navigator.serviceWorker.register('/sw.js?v=20261230-post-views', {
     updateViaCache: 'none'
   }).then(function(reg) {
     reg.update(); // Force SW update check on each page load
